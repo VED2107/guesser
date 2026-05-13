@@ -1,5 +1,5 @@
-// Cipher Clash ER Diagram
 digraph ER_Diagram {
+	comment="Cipher Clash ER Diagram"
 	rankdir=LR
 	profiles [label="profiles
 (id, username, avatar_url, rating, wins, losses, created_at)"]

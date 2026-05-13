@@ -1,6 +1,7 @@
 {
-  "extends": "@cipher-clash/config/tsconfig/react-native.json",
+  "extends": "../../packages/config/tsconfig/react-native.json",
   "compilerOptions": {
+    "types": ["react-native"],
     "paths": {
       "@cipher-clash/ui": ["../../packages/ui/src"],
       "@cipher-clash/ui/*": ["../../packages/ui/src/*"]

@@ -20,3 +20,9 @@ Thumbs.db
 # Build
 *.log
 coverage/
+
+# Code review graph (removed)
+.code-review-graph/
+
+# Screenshots (keep in docs/diagrams only)
+Screenshot*.png

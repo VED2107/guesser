@@ -1,0 +1,3329 @@
+{
+  "_meta": {
+    "description": "Cipher Clash codebase graph - single source of truth for AI agents",
+    "version": "1.0.0",
+    "generated_by": "scripts/build_codebase_json.py",
+    "usage": "Read this file to understand file locations, ownership, imports/exports, and dependencies before making changes."
+  },
+  "stats": {
+    "total_files": 175,
+    "total_ts_files": 89,
+    "total_sql_files": 15,
+    "total_lines": 4485,
+    "total_exports": 141,
+    "total_tests": 7,
+    "total_db_tables": 10,
+    "total_edge_functions": 0,
+    "packages": 9,
+    "files_by_agent": {
+      "claude": 60,
+      "codex": 34,
+      "gemini": 39,
+      "shared": 42
+    },
+    "files_by_category": {
+      "component": 9,
+      "config": 28,
+      "design-token": 6,
+      "documentation": 12,
+      "edge-function": 9,
+      "migration": 13,
+      "mutation": 3,
+      "other": 30,
+      "query": 3,
+      "realtime": 3,
+      "source": 44,
+      "sql": 2,
+      "store": 5,
+      "style": 1,
+      "test": 7
+    }
+  },
+  "packages": {
+    "apps/mobile": {
+      "name": "@cipher-clash/mobile",
+      "description": "Expo Router mobile app with NativeWind, Zustand, TanStack Query",
+      "tech": [
+        "expo",
+        "react-native",
+        "expo-router",
+        "nativewind",
+        "zustand",
+        "tanstack-query"
+      ],
+      "agent": "claude",
+      "depends_on": [
+        "packages/ui"
+      ],
+      "file_count": 30
+    },
+    "apps/web": {
+      "name": "@cipher-clash/web",
+      "description": "Web deployment app via Expo Web",
+      "tech": [
+        "expo",
+        "react-native-web"
+      ],
+      "agent": "claude",
+      "depends_on": [
+        "packages/ui"
+      ],
+      "file_count": 6
+    },
+    "packages/ui": {
+      "name": "@cipher-clash/ui",
+      "description": "Shared UI components and design tokens (colors, typography, spacing, animations)",
+      "tech": [
+        "react-native",
+        "nativewind"
+      ],
+      "agent": "claude",
+      "depends_on": [],
+      "file_count": 18
+    },
+    "packages/game-engine": {
+      "name": "@cipher-clash/game-engine",
+      "description": "Pure deterministic game engine - board generation, clue validation, guess processing, win detection",
+      "tech": [
+        "typescript",
+        "vitest"
+      ],
+      "agent": "codex",
+      "depends_on": [
+        "packages/types"
+      ],
+      "file_count": 18
+    },
+    "packages/types": {
+      "name": "@cipher-clash/types",
+      "description": "Shared TypeScript interfaces for game, room, user, database, and realtime events",
+      "tech": [
+        "typescript"
+      ],
+      "agent": "codex",
+      "depends_on": [],
+      "file_count": 8
+    },
+    "packages/utils": {
+      "name": "@cipher-clash/utils",
+      "description": "Shared utilities - seeded RNG, Zod validation schemas, formatting helpers, room code generation",
+      "tech": [
+        "typescript",
+        "zod"
+      ],
+      "agent": "codex",
+      "depends_on": [],
+      "file_count": 7
+    },
+    "packages/supabase": {
+      "name": "@cipher-clash/supabase",
+      "description": "Supabase client, typed queries/mutations, realtime channel handlers, presence",
+      "tech": [
+        "supabase-js",
+        "typescript"
+      ],
+      "agent": "gemini",
+      "depends_on": [],
+      "file_count": 14
+    },
+    "packages/config": {
+      "name": "@cipher-clash/config",
+      "description": "Shared ESLint, TypeScript, and Tailwind configurations",
+      "tech": [
+        "eslint",
+        "typescript",
+        "tailwindcss"
+      ],
+      "agent": "claude",
+      "depends_on": [],
+      "file_count": 6
+    },
+    "supabase": {
+      "name": "supabase-backend",
+      "description": "Supabase project - 13 SQL migrations, 8 Edge Functions, RLS policies, seed data",
+      "tech": [
+        "postgresql",
+        "deno",
+        "supabase-cli"
+      ],
+      "agent": "gemini",
+      "depends_on": [],
+      "file_count": 25
+    }
+  },
+  "agent_boundaries": {
+    "claude": {
+      "owns": [
+        "apps/mobile",
+        "apps/web",
+        "packages/ui",
+        "packages/config"
+      ],
+      "rule": "DO NOT modify packages/game-engine, packages/types, packages/utils, supabase/"
+    },
+    "codex": {
+      "owns": [
+        "packages/game-engine",
+        "packages/types",
+        "packages/utils",
+        ".github"
+      ],
+      "rule": "DO NOT modify apps/, packages/ui, packages/supabase, supabase/"
+    },
+    "gemini": {
+      "owns": [
+        "packages/supabase",
+        "supabase"
+      ],
+      "rule": "DO NOT modify apps/, packages/ui, packages/game-engine, packages/types, packages/utils"
+    }
+  },
+  "database": {
+    "tables": [
+      "cards",
+      "clues",
+      "games",
+      "guesses",
+      "messages",
+      "profiles",
+      "room_players",
+      "rooms",
+      "word_packs",
+      "words"
+    ],
+    "indexes": [
+      "idx_cards_game",
+      "idx_clues_game",
+      "idx_games_room",
+      "idx_guesses_game",
+      "idx_messages_room",
+      "idx_room_players_room",
+      "idx_rooms_code",
+      "idx_rooms_status",
+      "idx_words_pack"
+    ],
+    "policies": [
+      "Authenticated",
+      "Hosts",
+      "Players",
+      "Public",
+      "Rooms",
+      "Users",
+      "Word",
+      "Words"
+    ],
+    "migration_files": [
+      "supabase/migrations/00001_create_profiles.sql",
+      "supabase/migrations/00002_create_rooms.sql",
+      "supabase/migrations/00003_create_room_players.sql",
+      "supabase/migrations/00004_create_games.sql",
+      "supabase/migrations/00005_create_cards.sql",
+      "supabase/migrations/00006_create_clues.sql",
+      "supabase/migrations/00007_create_guesses.sql",
+      "supabase/migrations/00008_create_messages.sql",
+      "supabase/migrations/00009_create_word_packs.sql",
+      "supabase/migrations/00010_create_words.sql",
+      "supabase/migrations/00011_enable_rls.sql",
+      "supabase/migrations/00012_create_rls_policies.sql",
+      "supabase/migrations/00013_create_functions.sql"
+    ],
+    "edge_functions": [
+      "supabase/functions/_shared/cors.ts",
+      "supabase/functions/create-room/index.ts",
+      "supabase/functions/end-turn/index.ts",
+      "supabase/functions/join-room/index.ts",
+      "supabase/functions/leave-room/index.ts",
+      "supabase/functions/make-guess/index.ts",
+      "supabase/functions/rematch/index.ts",
+      "supabase/functions/start-game/index.ts",
+      "supabase/functions/submit-clue/index.ts"
+    ],
+    "seed_files": [
+      "supabase/seeds/word_packs.sql",
+      "supabase/seeds/words.sql"
+    ]
+  },
+  "test_coverage": {
+    "packages/game-engine/__tests__/board.test.ts": {
+      "tests_module": "board",
+      "package": "packages/game-engine",
+      "source_file": "packages/game-engine/src/board.ts"
+    },
+    "packages/game-engine/__tests__/clue.test.ts": {
+      "tests_module": "clue",
+      "package": "packages/game-engine",
+      "source_file": "packages/game-engine/src/clue.ts"
+    },
+    "packages/game-engine/__tests__/guess.test.ts": {
+      "tests_module": "guess",
+      "package": "packages/game-engine",
+      "source_file": "packages/game-engine/src/guess.ts"
+    },
+    "packages/game-engine/__tests__/helpers.ts": {
+      "tests_module": "helpers.ts",
+      "package": "packages/game-engine",
+      "source_file": null
+    },
+    "packages/game-engine/__tests__/state.test.ts": {
+      "tests_module": "state",
+      "package": "packages/game-engine",
+      "source_file": "packages/game-engine/src/state.ts"
+    },
+    "packages/game-engine/__tests__/turn.test.ts": {
+      "tests_module": "turn",
+      "package": "packages/game-engine",
+      "source_file": "packages/game-engine/src/turn.ts"
+    },
+    "packages/game-engine/__tests__/win.test.ts": {
+      "tests_module": "win",
+      "package": "packages/game-engine",
+      "source_file": "packages/game-engine/src/win.ts"
+    }
+  },
+  "files": {
+    ".code-review-graph/graph.db": {
+      "path": ".code-review-graph/graph.db",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 27561984
+    },
+    ".code-review-graph/graph.db-shm": {
+      "path": ".code-review-graph/graph.db-shm",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 65536
+    },
+    ".code-review-graph/graph.db-wal": {
+      "path": ".code-review-graph/graph.db-wal",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 28860632
+    },
+    ".env.example": {
+      "path": ".env.example",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 276
+    },
+    ".github/workflows/ci.yml": {
+      "path": ".github/workflows/ci.yml",
+      "package": null,
+      "agent": "codex",
+      "category": "config",
+      "size_bytes": 1093
+    },
+    ".gitignore": {
+      "path": ".gitignore",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 180
+    },
+    ".prettierignore": {
+      "path": ".prettierignore",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 55
+    },
+    ".prettierrc": {
+      "path": ".prettierrc",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 159
+    },
+    "CONTRIBUTING.md": {
+      "path": "CONTRIBUTING.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 1552
+    },
+    "README.md": {
+      "path": "README.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 1976
+    },
+    "Screenshot 2026-05-13 171656.png": {
+      "path": "Screenshot 2026-05-13 171656.png",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 80651
+    },
+    "apps/mobile/app.json": {
+      "path": "apps/mobile/app.json",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 755
+    },
+    "apps/mobile/app/(auth)/_layout.tsx": {
+      "path": "apps/mobile/app/(auth)/_layout.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 317,
+      "imports": [
+        "react",
+        "@cipher-clash/ui/tokens",
+        "expo-router"
+      ],
+      "exports": [
+        "AuthLayout"
+      ],
+      "lines": 15
+    },
+    "apps/mobile/app/(auth)/login.tsx": {
+      "path": "apps/mobile/app/(auth)/login.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 1132,
+      "imports": [
+        "expo-router",
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "LoginScreen"
+      ],
+      "lines": 32
+    },
+    "apps/mobile/app/(auth)/splash.tsx": {
+      "path": "apps/mobile/app/(auth)/splash.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 727,
+      "imports": [
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "SplashScreen"
+      ],
+      "lines": 24
+    },
+    "apps/mobile/app/(auth)/username-setup.tsx": {
+      "path": "apps/mobile/app/(auth)/username-setup.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 934,
+      "imports": [
+        "expo-router",
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "UsernameSetupScreen"
+      ],
+      "lines": 30
+    },
+    "apps/mobile/app/(auth)/welcome.tsx": {
+      "path": "apps/mobile/app/(auth)/welcome.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 1148,
+      "imports": [
+        "expo-router",
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "WelcomeScreen"
+      ],
+      "lines": 32
+    },
+    "apps/mobile/app/(tabs)/_layout.tsx": {
+      "path": "apps/mobile/app/(tabs)/_layout.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 709,
+      "imports": [
+        "react",
+        "@cipher-clash/ui/tokens",
+        "expo-router"
+      ],
+      "exports": [
+        "TabsLayout"
+      ],
+      "lines": 25
+    },
+    "apps/mobile/app/(tabs)/home.tsx": {
+      "path": "apps/mobile/app/(tabs)/home.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 1328,
+      "imports": [
+        "expo-router",
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "HomeScreen"
+      ],
+      "lines": 34
+    },
+    "apps/mobile/app/(tabs)/profile.tsx": {
+      "path": "apps/mobile/app/(tabs)/profile.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 820,
+      "imports": [
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "ProfileScreen"
+      ],
+      "lines": 26
+    },
+    "apps/mobile/app/(tabs)/settings.tsx": {
+      "path": "apps/mobile/app/(tabs)/settings.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 703,
+      "imports": [
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "SettingsScreen"
+      ],
+      "lines": 24
+    },
+    "apps/mobile/app/_layout.tsx": {
+      "path": "apps/mobile/app/_layout.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 912,
+      "imports": [
+        "expo-status-bar",
+        "expo-router",
+        "react-native-gesture-handler",
+        "@tanstack/react-query",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "RootLayout"
+      ],
+      "lines": 31
+    },
+    "apps/mobile/app/game/[gameId].tsx": {
+      "path": "apps/mobile/app/game/[gameId].tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 2075,
+      "imports": [
+        "expo-router",
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "GameScreen"
+      ],
+      "lines": 69
+    },
+    "apps/mobile/app/index.tsx": {
+      "path": "apps/mobile/app/index.tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 122,
+      "imports": [
+        "expo-router"
+      ],
+      "exports": [
+        "Index"
+      ],
+      "lines": 6
+    },
+    "apps/mobile/app/post-game/[gameId].tsx": {
+      "path": "apps/mobile/app/post-game/[gameId].tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 1646,
+      "imports": [
+        "expo-router",
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "PostGameScreen"
+      ],
+      "lines": 43
+    },
+    "apps/mobile/app/room/[roomId].tsx": {
+      "path": "apps/mobile/app/room/[roomId].tsx",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 1281,
+      "imports": [
+        "expo-router",
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "RoomScreen"
+      ],
+      "lines": 37
+    },
+    "apps/mobile/assets/.gitkeep": {
+      "path": "apps/mobile/assets/.gitkeep",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "other",
+      "size_bytes": 0
+    },
+    "apps/mobile/babel.config.js": {
+      "path": "apps/mobile/babel.config.js",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "other",
+      "size_bytes": 214
+    },
+    "apps/mobile/eslint.config.js": {
+      "path": "apps/mobile/eslint.config.js",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "other",
+      "size_bytes": 94
+    },
+    "apps/mobile/metro.config.js": {
+      "path": "apps/mobile/metro.config.js",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "other",
+      "size_bytes": 524
+    },
+    "apps/mobile/nativewind-env.d.ts": {
+      "path": "apps/mobile/nativewind-env.d.ts",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 43,
+      "imports": [],
+      "exports": [],
+      "lines": 2
+    },
+    "apps/mobile/package.json": {
+      "path": "apps/mobile/package.json",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 1182,
+      "package_name": "@cipher-clash/mobile",
+      "dependencies": [
+        "@cipher-clash/ui",
+        "@tanstack/react-query",
+        "expo",
+        "expo-font",
+        "expo-linking",
+        "expo-router",
+        "expo-splash-screen",
+        "expo-status-bar",
+        "nativewind",
+        "react",
+        "react-dom",
+        "react-native",
+        "react-native-gesture-handler",
+        "react-native-reanimated",
+        "react-native-safe-area-context",
+        "react-native-screens",
+        "react-native-web",
+        "zustand"
+      ],
+      "dev_dependencies": [
+        "@babel/core",
+        "@cipher-clash/config",
+        "@types/react",
+        "tailwindcss",
+        "typescript"
+      ]
+    },
+    "apps/mobile/src/global.css": {
+      "path": "apps/mobile/src/global.css",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "style",
+      "size_bytes": 59
+    },
+    "apps/mobile/src/lib/query-keys.ts": {
+      "path": "apps/mobile/src/lib/query-keys.ts",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 493,
+      "imports": [],
+      "exports": [
+        "queryKeys"
+      ],
+      "lines": 16
+    },
+    "apps/mobile/src/stores/auth-store.ts": {
+      "path": "apps/mobile/src/stores/auth-store.ts",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "store",
+      "size_bytes": 623,
+      "imports": [
+        "zustand"
+      ],
+      "exports": [
+        "useAuthStore"
+      ],
+      "lines": 27
+    },
+    "apps/mobile/src/stores/game-store.ts": {
+      "path": "apps/mobile/src/stores/game-store.ts",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "store",
+      "size_bytes": 1704,
+      "imports": [
+        "zustand"
+      ],
+      "exports": [
+        "useGameStore"
+      ],
+      "lines": 65
+    },
+    "apps/mobile/src/stores/index.ts": {
+      "path": "apps/mobile/src/stores/index.ts",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "store",
+      "size_bytes": 176,
+      "imports": [
+        "./ui-store",
+        "./game-store",
+        "./auth-store",
+        "./room-store"
+      ],
+      "exports": [],
+      "lines": 5
+    },
+    "apps/mobile/src/stores/room-store.ts": {
+      "path": "apps/mobile/src/stores/room-store.ts",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "store",
+      "size_bytes": 848,
+      "imports": [
+        "zustand"
+      ],
+      "exports": [
+        "useRoomStore"
+      ],
+      "lines": 35
+    },
+    "apps/mobile/src/stores/ui-store.ts": {
+      "path": "apps/mobile/src/stores/ui-store.ts",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "store",
+      "size_bytes": 701,
+      "imports": [
+        "zustand"
+      ],
+      "exports": [
+        "useUIStore"
+      ],
+      "lines": 24
+    },
+    "apps/mobile/tailwind.config.js": {
+      "path": "apps/mobile/tailwind.config.js",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "other",
+      "size_bytes": 369
+    },
+    "apps/mobile/tsconfig.json": {
+      "path": "apps/mobile/tsconfig.json",
+      "package": "apps/mobile",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 330
+    },
+    "apps/web/app.json": {
+      "path": "apps/web/app.json",
+      "package": "apps/web",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 178
+    },
+    "apps/web/app/_layout.tsx": {
+      "path": "apps/web/app/_layout.tsx",
+      "package": "apps/web",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 316,
+      "imports": [
+        "react",
+        "@cipher-clash/ui/tokens",
+        "expo-router"
+      ],
+      "exports": [
+        "WebLayout"
+      ],
+      "lines": 15
+    },
+    "apps/web/app/index.tsx": {
+      "path": "apps/web/app/index.tsx",
+      "package": "apps/web",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 813,
+      "imports": [
+        "@cipher-clash/ui",
+        "react-native",
+        "react",
+        "@cipher-clash/ui/tokens"
+      ],
+      "exports": [
+        "WebHome"
+      ],
+      "lines": 26
+    },
+    "apps/web/eslint.config.js": {
+      "path": "apps/web/eslint.config.js",
+      "package": "apps/web",
+      "agent": "claude",
+      "category": "other",
+      "size_bytes": 94
+    },
+    "apps/web/package.json": {
+      "path": "apps/web/package.json",
+      "package": "apps/web",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 661,
+      "package_name": "@cipher-clash/web",
+      "dependencies": [
+        "@cipher-clash/ui",
+        "@tanstack/react-query",
+        "expo",
+        "expo-router",
+        "expo-status-bar",
+        "react",
+        "react-dom",
+        "react-native",
+        "react-native-web"
+      ],
+      "dev_dependencies": [
+        "@cipher-clash/config",
+        "@types/react",
+        "typescript"
+      ]
+    },
+    "apps/web/tsconfig.json": {
+      "path": "apps/web/tsconfig.json",
+      "package": "apps/web",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 295
+    },
+    "docs/API_REFERENCE.md": {
+      "path": "docs/API_REFERENCE.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 5192
+    },
+    "docs/ARCHITECTURE.md": {
+      "path": "docs/ARCHITECTURE.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 5946
+    },
+    "docs/CLAUDE_AGENT.md": {
+      "path": "docs/CLAUDE_AGENT.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 6616
+    },
+    "docs/CODEX_AGENT.md": {
+      "path": "docs/CODEX_AGENT.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 8718
+    },
+    "docs/DATABASE_SCHEMA.md": {
+      "path": "docs/DATABASE_SCHEMA.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 9540
+    },
+    "docs/GAME_ENGINE.md": {
+      "path": "docs/GAME_ENGINE.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 7310
+    },
+    "docs/GEMINI_AGENT.md": {
+      "path": "docs/GEMINI_AGENT.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 10578
+    },
+    "docs/REALTIME_EVENTS.md": {
+      "path": "docs/REALTIME_EVENTS.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 5176
+    },
+    "docs/SHARED_CONTEXT.md": {
+      "path": "docs/SHARED_CONTEXT.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 4051
+    },
+    "docs/UI_DESIGN_SYSTEM.md": {
+      "path": "docs/UI_DESIGN_SYSTEM.md",
+      "package": null,
+      "agent": "shared",
+      "category": "documentation",
+      "size_bytes": 8408
+    },
+    "docs/codebase_graph.json": {
+      "path": "docs/codebase_graph.json",
+      "package": null,
+      "agent": "shared",
+      "category": "config",
+      "size_bytes": 95904
+    },
+    "docs/diagrams/app-architecture.png": {
+      "path": "docs/diagrams/app-architecture.png",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 34570
+    },
+    "docs/diagrams/codebase_graph.png": {
+      "path": "docs/diagrams/codebase_graph.png",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 38450
+    },
+    "docs/diagrams/database_er.dot": {
+      "path": "docs/diagrams/database_er.dot",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 1382
+    },
+    "docs/diagrams/database_er.png": {
+      "path": "docs/diagrams/database_er.png",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 132492
+    },
+    "docs/diagrams/event_flow.dot": {
+      "path": "docs/diagrams/event_flow.dot",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 436
+    },
+    "docs/diagrams/event_flow.png": {
+      "path": "docs/diagrams/event_flow.png",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 29510
+    },
+    "docs/diagrams/module_detail.png": {
+      "path": "docs/diagrams/module_detail.png",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 68023
+    },
+    "docs/diagrams/monorepo-deps.png": {
+      "path": "docs/diagrams/monorepo-deps.png",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 37372
+    },
+    "docs/diagrams/navigation-flow.png": {
+      "path": "docs/diagrams/navigation-flow.png",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 28456
+    },
+    "docs/diagrams/state-management.png": {
+      "path": "docs/diagrams/state-management.png",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 44261
+    },
+    "eslint.config.js": {
+      "path": "eslint.config.js",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 57
+    },
+    "package.json": {
+      "path": "package.json",
+      "package": null,
+      "agent": "shared",
+      "category": "config",
+      "size_bytes": 1200,
+      "package_name": "cipher-clash",
+      "dev_dependencies": [
+        "@changesets/cli",
+        "@vitest/coverage-v8",
+        "husky",
+        "lint-staged",
+        "prettier",
+        "rimraf",
+        "turbo",
+        "typescript",
+        "vitest"
+      ]
+    },
+    "packages/config/eslint/index.js": {
+      "path": "packages/config/eslint/index.js",
+      "package": "packages/config",
+      "agent": "claude",
+      "category": "other",
+      "size_bytes": 996
+    },
+    "packages/config/package.json": {
+      "path": "packages/config/package.json",
+      "package": "packages/config",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 487,
+      "package_name": "@cipher-clash/config",
+      "dev_dependencies": [
+        "@typescript-eslint/eslint-plugin",
+        "@typescript-eslint/parser",
+        "eslint",
+        "eslint-config-prettier",
+        "eslint-plugin-react",
+        "eslint-plugin-react-hooks"
+      ]
+    },
+    "packages/config/tailwind/index.ts": {
+      "path": "packages/config/tailwind/index.ts",
+      "package": "packages/config",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 1253,
+      "imports": [
+        "tailwindcss"
+      ],
+      "exports": [],
+      "lines": 46
+    },
+    "packages/config/tsconfig/base.json": {
+      "path": "packages/config/tsconfig/base.json",
+      "package": "packages/config",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 534
+    },
+    "packages/config/tsconfig/library.json": {
+      "path": "packages/config/tsconfig/library.json",
+      "package": "packages/config",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 207
+    },
+    "packages/config/tsconfig/react-native.json": {
+      "path": "packages/config/tsconfig/react-native.json",
+      "package": "packages/config",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 237
+    },
+    "packages/game-engine/__tests__/board.test.ts": {
+      "path": "packages/game-engine/__tests__/board.test.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "test",
+      "size_bytes": 1102,
+      "imports": [
+        "vitest",
+        "../src/board"
+      ],
+      "exports": [],
+      "lines": 47
+    },
+    "packages/game-engine/__tests__/clue.test.ts": {
+      "path": "packages/game-engine/__tests__/clue.test.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "test",
+      "size_bytes": 1374,
+      "imports": [
+        "./helpers",
+        "../src/clue",
+        "vitest"
+      ],
+      "exports": [],
+      "lines": 52
+    },
+    "packages/game-engine/__tests__/guess.test.ts": {
+      "path": "packages/game-engine/__tests__/guess.test.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "test",
+      "size_bytes": 2185,
+      "imports": [
+        "./helpers",
+        "vitest",
+        "../src/guess"
+      ],
+      "exports": [],
+      "lines": 63
+    },
+    "packages/game-engine/__tests__/helpers.ts": {
+      "path": "packages/game-engine/__tests__/helpers.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "test",
+      "size_bytes": 2432,
+      "imports": [
+        "../src/types",
+        "@cipher-clash/types"
+      ],
+      "exports": [
+        "createMockRoom",
+        "createMockPlayer",
+        "createMockGameState",
+        "createGuessingState"
+      ],
+      "lines": 100
+    },
+    "packages/game-engine/__tests__/state.test.ts": {
+      "path": "packages/game-engine/__tests__/state.test.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "test",
+      "size_bytes": 4219,
+      "imports": [
+        "./helpers",
+        "../src/guess",
+        "../src/state",
+        "vitest",
+        "../src/clue"
+      ],
+      "exports": [],
+      "lines": 161
+    },
+    "packages/game-engine/__tests__/turn.test.ts": {
+      "path": "packages/game-engine/__tests__/turn.test.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "test",
+      "size_bytes": 1055,
+      "imports": [
+        "../src/turn",
+        "./helpers",
+        "vitest",
+        "../src/guess"
+      ],
+      "exports": [],
+      "lines": 35
+    },
+    "packages/game-engine/__tests__/win.test.ts": {
+      "path": "packages/game-engine/__tests__/win.test.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "test",
+      "size_bytes": 1000,
+      "imports": [
+        "./helpers",
+        "vitest",
+        "../src/win"
+      ],
+      "exports": [],
+      "lines": 32
+    },
+    "packages/game-engine/package.json": {
+      "path": "packages/game-engine/package.json",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "config",
+      "size_bytes": 596,
+      "package_name": "@cipher-clash/game-engine",
+      "dev_dependencies": [
+        "@cipher-clash/types",
+        "@vitest/coverage-v8",
+        "typescript",
+        "vitest"
+      ]
+    },
+    "packages/game-engine/src/board.ts": {
+      "path": "packages/game-engine/src/board.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 2029,
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "BOARD_SIZE",
+        "generateBoard",
+        "shuffleCards"
+      ],
+      "lines": 69
+    },
+    "packages/game-engine/src/clue.ts": {
+      "path": "packages/game-engine/src/clue.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 1494,
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "submitClue",
+        "validateClue"
+      ],
+      "lines": 67
+    },
+    "packages/game-engine/src/guess.ts": {
+      "path": "packages/game-engine/src/guess.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 3892,
+      "imports": [
+        "./turn",
+        "./win",
+        "./types"
+      ],
+      "exports": [
+        "validateGuess",
+        "makeGuess"
+      ],
+      "lines": 165
+    },
+    "packages/game-engine/src/index.ts": {
+      "path": "packages/game-engine/src/index.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 171,
+      "imports": [
+        "./win",
+        "./turn",
+        "./types",
+        "./clue",
+        "./state",
+        "./board",
+        "./guess"
+      ],
+      "exports": [],
+      "lines": 8
+    },
+    "packages/game-engine/src/state.ts": {
+      "path": "packages/game-engine/src/state.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 1661,
+      "imports": [
+        "./turn",
+        "./types",
+        "./clue",
+        "./board",
+        "./guess"
+      ],
+      "exports": [
+        "createInitialState",
+        "applyAction"
+      ],
+      "lines": 64
+    },
+    "packages/game-engine/src/turn.ts": {
+      "path": "packages/game-engine/src/turn.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 534,
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "nextTurn",
+        "endTurn"
+      ],
+      "lines": 22
+    },
+    "packages/game-engine/src/types.ts": {
+      "path": "packages/game-engine/src/types.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 1459,
+      "imports": [],
+      "exports": [
+        "ClueResult",
+        "GuessResult",
+        "Card",
+        "ActionResult",
+        "GamePhase",
+        "Team",
+        "GameResult",
+        "GuessResultPayload",
+        "GameAction",
+        "GameConfig",
+        "Clue",
+        "CardType",
+        "GameState"
+      ],
+      "lines": 81
+    },
+    "packages/game-engine/src/win.ts": {
+      "path": "packages/game-engine/src/win.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 840,
+      "imports": [
+        "./types"
+      ],
+      "exports": [
+        "checkWinCondition"
+      ],
+      "lines": 32
+    },
+    "packages/game-engine/tsconfig.json": {
+      "path": "packages/game-engine/tsconfig.json",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "config",
+      "size_bytes": 207
+    },
+    "packages/game-engine/vitest.config.ts": {
+      "path": "packages/game-engine/vitest.config.ts",
+      "package": "packages/game-engine",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 428,
+      "imports": [
+        "vitest/config"
+      ],
+      "exports": [],
+      "lines": 22
+    },
+    "packages/supabase/package.json": {
+      "path": "packages/supabase/package.json",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "config",
+      "size_bytes": 191,
+      "package_name": "@cipher-clash/supabase",
+      "dependencies": [
+        "@supabase/supabase-js"
+      ]
+    },
+    "packages/supabase/src/client.ts": {
+      "path": "packages/supabase/src/client.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "source",
+      "size_bytes": 358,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "createSupabaseClient",
+        "Database"
+      ],
+      "lines": 10
+    },
+    "packages/supabase/src/index.ts": {
+      "path": "packages/supabase/src/index.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "source",
+      "size_bytes": 355,
+      "imports": [
+        "./mutations/rooms",
+        "./client",
+        "./realtime/game-channel",
+        "./realtime/room-channel",
+        "./realtime/presence",
+        "./queries/rooms",
+        "./queries/profiles",
+        "./queries/games",
+        "./mutations/profiles",
+        "./mutations/games"
+      ],
+      "exports": [],
+      "lines": 11
+    },
+    "packages/supabase/src/mutations/games.ts": {
+      "path": "packages/supabase/src/mutations/games.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "mutation",
+      "size_bytes": 1107,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "startGame",
+        "submitClue",
+        "endTurn",
+        "makeGuess"
+      ],
+      "lines": 34
+    },
+    "packages/supabase/src/mutations/profiles.ts": {
+      "path": "packages/supabase/src/mutations/profiles.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "mutation",
+      "size_bytes": 376,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "updateProfile"
+      ],
+      "lines": 12
+    },
+    "packages/supabase/src/mutations/rooms.ts": {
+      "path": "packages/supabase/src/mutations/rooms.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "mutation",
+      "size_bytes": 786,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "leaveRoom",
+        "createRoom",
+        "joinRoom"
+      ],
+      "lines": 26
+    },
+    "packages/supabase/src/queries/games.ts": {
+      "path": "packages/supabase/src/queries/games.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "query",
+      "size_bytes": 613,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "getCards",
+        "getGame"
+      ],
+      "lines": 22
+    },
+    "packages/supabase/src/queries/profiles.ts": {
+      "path": "packages/supabase/src/queries/profiles.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "query",
+      "size_bytes": 308,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "getProfile"
+      ],
+      "lines": 13
+    },
+    "packages/supabase/src/queries/rooms.ts": {
+      "path": "packages/supabase/src/queries/rooms.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "query",
+      "size_bytes": 875,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "getRoomPlayers",
+        "getRoomByCode",
+        "getRooms"
+      ],
+      "lines": 34
+    },
+    "packages/supabase/src/realtime/game-channel.ts": {
+      "path": "packages/supabase/src/realtime/game-channel.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "realtime",
+      "size_bytes": 591,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "subscribeToGame"
+      ],
+      "lines": 11
+    },
+    "packages/supabase/src/realtime/presence.ts": {
+      "path": "packages/supabase/src/realtime/presence.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "realtime",
+      "size_bytes": 506,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "trackPresence"
+      ],
+      "lines": 18
+    },
+    "packages/supabase/src/realtime/room-channel.ts": {
+      "path": "packages/supabase/src/realtime/room-channel.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "realtime",
+      "size_bytes": 312,
+      "imports": [
+        "@supabase/supabase-js"
+      ],
+      "exports": [
+        "subscribeToRoom"
+      ],
+      "lines": 9
+    },
+    "packages/supabase/src/types.ts": {
+      "path": "packages/supabase/src/types.ts",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "source",
+      "size_bytes": 7666,
+      "imports": [],
+      "exports": [
+        "Json",
+        "Database"
+      ],
+      "lines": 306
+    },
+    "packages/supabase/tsconfig.json": {
+      "path": "packages/supabase/tsconfig.json",
+      "package": "packages/supabase",
+      "agent": "gemini",
+      "category": "config",
+      "size_bytes": 182
+    },
+    "packages/types/package.json": {
+      "path": "packages/types/package.json",
+      "package": "packages/types",
+      "agent": "codex",
+      "category": "config",
+      "size_bytes": 331,
+      "package_name": "@cipher-clash/types",
+      "dev_dependencies": [
+        "typescript"
+      ]
+    },
+    "packages/types/src/database.ts": {
+      "path": "packages/types/src/database.ts",
+      "package": "packages/types",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 7567,
+      "imports": [],
+      "exports": [
+        "Json",
+        "Database"
+      ],
+      "lines": 300
+    },
+    "packages/types/src/events.ts": {
+      "path": "packages/types/src/events.ts",
+      "package": "packages/types",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 2214,
+      "imports": [
+        "./room",
+        "./game"
+      ],
+      "exports": [
+        "TurnEndedEvent",
+        "GameFinishedEvent",
+        "ClueSubmittedEvent",
+        "CardRevealedEvent",
+        "RoleChangedEvent",
+        "RoomEvent",
+        "RoomJoinedEvent",
+        "TeamChangedEvent",
+        "GameStartedEvent",
+        "GuessRecordedEvent",
+        "RoomLeftEvent",
+        "PlayerReadyEvent",
+        "GameEvent"
+      ],
+      "lines": 120
+    },
+    "packages/types/src/game.ts": {
+      "path": "packages/types/src/game.ts",
+      "package": "packages/types",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 1046,
+      "imports": [],
+      "exports": [
+        "GuessResult",
+        "Card",
+        "RevealedCount",
+        "GamePhase",
+        "Team",
+        "GameResult",
+        "Game",
+        "Guess",
+        "Clue",
+        "CardType"
+      ],
+      "lines": 55
+    },
+    "packages/types/src/index.ts": {
+      "path": "packages/types/src/index.ts",
+      "package": "packages/types",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 126,
+      "imports": [
+        "./room",
+        "./database",
+        "./events",
+        "./game",
+        "./user"
+      ],
+      "exports": [],
+      "lines": 6
+    },
+    "packages/types/src/room.ts": {
+      "path": "packages/types/src/room.ts",
+      "package": "packages/types",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 488,
+      "imports": [
+        "./game"
+      ],
+      "exports": [
+        "PlayerRole",
+        "RoomPlayer",
+        "Room",
+        "RoomStatus"
+      ],
+      "lines": 25
+    },
+    "packages/types/src/user.ts": {
+      "path": "packages/types/src/user.ts",
+      "package": "packages/types",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 264,
+      "imports": [],
+      "exports": [
+        "AuthUser",
+        "Profile"
+      ],
+      "lines": 16
+    },
+    "packages/types/tsconfig.json": {
+      "path": "packages/types/tsconfig.json",
+      "package": "packages/types",
+      "agent": "codex",
+      "category": "config",
+      "size_bytes": 173
+    },
+    "packages/ui/package.json": {
+      "path": "packages/ui/package.json",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 463,
+      "package_name": "@cipher-clash/ui",
+      "dev_dependencies": [
+        "@types/react",
+        "typescript"
+      ]
+    },
+    "packages/ui/src/components/Avatar.tsx": {
+      "path": "packages/ui/src/components/Avatar.tsx",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "component",
+      "size_bytes": 1437,
+      "imports": [
+        "../tokens/colors",
+        "react-native",
+        "react",
+        "./Text"
+      ],
+      "exports": [
+        "Avatar"
+      ],
+      "lines": 52
+    },
+    "packages/ui/src/components/Badge.tsx": {
+      "path": "packages/ui/src/components/Badge.tsx",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "component",
+      "size_bytes": 1257,
+      "imports": [
+        "../tokens/spacing",
+        "../tokens/colors",
+        "./Text",
+        "react-native",
+        "../tokens/radius",
+        "react"
+      ],
+      "exports": [
+        "Badge"
+      ],
+      "lines": 42
+    },
+    "packages/ui/src/components/Button.tsx": {
+      "path": "packages/ui/src/components/Button.tsx",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "component",
+      "size_bytes": 2667,
+      "imports": [
+        "../tokens/spacing",
+        "../tokens/colors",
+        "../tokens/typography",
+        "../tokens/radius",
+        "react"
+      ],
+      "exports": [
+        "Button"
+      ],
+      "lines": 100
+    },
+    "packages/ui/src/components/Card.tsx": {
+      "path": "packages/ui/src/components/Card.tsx",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "component",
+      "size_bytes": 1484,
+      "imports": [
+        "../tokens/spacing",
+        "../tokens/colors",
+        "./Text",
+        "react-native",
+        "../tokens/radius",
+        "react"
+      ],
+      "exports": [
+        "Card"
+      ],
+      "lines": 58
+    },
+    "packages/ui/src/components/Container.tsx": {
+      "path": "packages/ui/src/components/Container.tsx",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "component",
+      "size_bytes": 676,
+      "imports": [
+        "react-native",
+        "react",
+        "../tokens/colors",
+        "../tokens/spacing"
+      ],
+      "exports": [
+        "Container"
+      ],
+      "lines": 30
+    },
+    "packages/ui/src/components/Input.tsx": {
+      "path": "packages/ui/src/components/Input.tsx",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "component",
+      "size_bytes": 1641,
+      "imports": [
+        "../tokens/spacing",
+        "../tokens/colors",
+        "../tokens/typography",
+        "./Text",
+        "react-native",
+        "../tokens/radius",
+        "react"
+      ],
+      "exports": [
+        "Input"
+      ],
+      "lines": 57
+    },
+    "packages/ui/src/components/Modal.tsx": {
+      "path": "packages/ui/src/components/Modal.tsx",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "component",
+      "size_bytes": 1664,
+      "imports": [
+        "react",
+        "../tokens/colors",
+        "../tokens/radius",
+        "../tokens/spacing"
+      ],
+      "exports": [
+        "Modal"
+      ],
+      "lines": 69
+    },
+    "packages/ui/src/components/Text.tsx": {
+      "path": "packages/ui/src/components/Text.tsx",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "component",
+      "size_bytes": 937,
+      "imports": [
+        "../tokens/typography",
+        "react-native",
+        "react",
+        "../tokens/colors"
+      ],
+      "exports": [
+        "Text"
+      ],
+      "lines": 38
+    },
+    "packages/ui/src/components/index.ts": {
+      "path": "packages/ui/src/components/index.ts",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "component",
+      "size_bytes": 272,
+      "imports": [
+        "./Card",
+        "./Button",
+        "./Modal",
+        "./Text",
+        "./Badge",
+        "./Avatar",
+        "./Container",
+        "./Input"
+      ],
+      "exports": [],
+      "lines": 9
+    },
+    "packages/ui/src/index.ts": {
+      "path": "packages/ui/src/index.ts",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "source",
+      "size_bytes": 56,
+      "imports": [
+        "./components",
+        "./tokens"
+      ],
+      "exports": [],
+      "lines": 3
+    },
+    "packages/ui/src/tokens/animations.ts": {
+      "path": "packages/ui/src/tokens/animations.ts",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "design-token",
+      "size_bytes": 436,
+      "imports": [],
+      "exports": [
+        "Animations",
+        "animations"
+      ],
+      "lines": 12
+    },
+    "packages/ui/src/tokens/colors.ts": {
+      "path": "packages/ui/src/tokens/colors.ts",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "design-token",
+      "size_bytes": 633,
+      "imports": [],
+      "exports": [
+        "Colors",
+        "colors"
+      ],
+      "lines": 18
+    },
+    "packages/ui/src/tokens/index.ts": {
+      "path": "packages/ui/src/tokens/index.ts",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "design-token",
+      "size_bytes": 415,
+      "imports": [
+        "./colors",
+        "./radius",
+        "./animations",
+        "./spacing",
+        "./typography"
+      ],
+      "exports": [],
+      "lines": 15
+    },
+    "packages/ui/src/tokens/radius.ts": {
+      "path": "packages/ui/src/tokens/radius.ts",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "design-token",
+      "size_bytes": 126,
+      "imports": [],
+      "exports": [
+        "radius",
+        "Radius"
+      ],
+      "lines": 10
+    },
+    "packages/ui/src/tokens/spacing.ts": {
+      "path": "packages/ui/src/tokens/spacing.ts",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "design-token",
+      "size_bytes": 163,
+      "imports": [],
+      "exports": [
+        "spacing",
+        "Spacing"
+      ],
+      "lines": 13
+    },
+    "packages/ui/src/tokens/typography.ts": {
+      "path": "packages/ui/src/tokens/typography.ts",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "design-token",
+      "size_bytes": 988,
+      "imports": [],
+      "exports": [
+        "typography",
+        "Typography"
+      ],
+      "lines": 14
+    },
+    "packages/ui/tsconfig.json": {
+      "path": "packages/ui/tsconfig.json",
+      "package": "packages/ui",
+      "agent": "claude",
+      "category": "config",
+      "size_bytes": 173
+    },
+    "packages/utils/package.json": {
+      "path": "packages/utils/package.json",
+      "package": "packages/utils",
+      "agent": "codex",
+      "category": "config",
+      "size_bytes": 377,
+      "package_name": "@cipher-clash/utils",
+      "dependencies": [
+        "zod"
+      ],
+      "dev_dependencies": [
+        "typescript"
+      ]
+    },
+    "packages/utils/src/formatting.ts": {
+      "path": "packages/utils/src/formatting.ts",
+      "package": "packages/utils",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 577,
+      "imports": [],
+      "exports": [
+        "formatClueLabel",
+        "titleCase",
+        "formatTeamName",
+        "formatGuessSummary"
+      ],
+      "lines": 17
+    },
+    "packages/utils/src/index.ts": {
+      "path": "packages/utils/src/index.ts",
+      "package": "packages/utils",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 116,
+      "imports": [
+        "./formatting",
+        "./random",
+        "./validation",
+        "./room-codes"
+      ],
+      "exports": [],
+      "lines": 5
+    },
+    "packages/utils/src/random.ts": {
+      "path": "packages/utils/src/random.ts",
+      "package": "packages/utils",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 1315,
+      "imports": [],
+      "exports": [
+        "createSeededRandom",
+        "shuffleArray",
+        "pickRandom"
+      ],
+      "lines": 50
+    },
+    "packages/utils/src/room-codes.ts": {
+      "path": "packages/utils/src/room-codes.ts",
+      "package": "packages/utils",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 615,
+      "imports": [
+        "./random"
+      ],
+      "exports": [
+        "isValidRoomCode",
+        "generateRoomCode"
+      ],
+      "lines": 20
+    },
+    "packages/utils/src/validation.ts": {
+      "path": "packages/utils/src/validation.ts",
+      "package": "packages/utils",
+      "agent": "codex",
+      "category": "source",
+      "size_bytes": 1262,
+      "imports": [
+        "zod"
+      ],
+      "exports": [
+        "roomCodeSchema",
+        "validateWithSchema",
+        "roomStatusSchema",
+        "clueInputSchema",
+        "guessResultSchema",
+        "createRoomSchema",
+        "cardTypeSchema",
+        "gamePhaseSchema",
+        "makeGuessSchema",
+        "joinRoomSchema",
+        "teamSchema",
+        "playerRoleSchema"
+      ],
+      "lines": 39
+    },
+    "packages/utils/tsconfig.json": {
+      "path": "packages/utils/tsconfig.json",
+      "package": "packages/utils",
+      "agent": "codex",
+      "category": "config",
+      "size_bytes": 173
+    },
+    "pnpm-lock.yaml": {
+      "path": "pnpm-lock.yaml",
+      "package": null,
+      "agent": "shared",
+      "category": "config",
+      "size_bytes": 423079
+    },
+    "pnpm-workspace.yaml": {
+      "path": "pnpm-workspace.yaml",
+      "package": null,
+      "agent": "shared",
+      "category": "config",
+      "size_bytes": 90
+    },
+    "scripts/build_codebase_graph.py": {
+      "path": "scripts/build_codebase_graph.py",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 6236
+    },
+    "scripts/build_codebase_json.py": {
+      "path": "scripts/build_codebase_json.py",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 15406
+    },
+    "scripts/generate-diagrams.py": {
+      "path": "scripts/generate-diagrams.py",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 7010
+    },
+    "scripts/generate_diagrams.py": {
+      "path": "scripts/generate_diagrams.py",
+      "package": null,
+      "agent": "shared",
+      "category": "other",
+      "size_bytes": 2600
+    },
+    "supabase/config.toml": {
+      "path": "supabase/config.toml",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "config",
+      "size_bytes": 484
+    },
+    "supabase/functions/_shared/cors.ts": {
+      "path": "supabase/functions/_shared/cors.ts",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "edge-function",
+      "size_bytes": 163,
+      "is_edge_function": false,
+      "imports": [],
+      "lines": 5
+    },
+    "supabase/functions/create-room/index.ts": {
+      "path": "supabase/functions/create-room/index.ts",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "edge-function",
+      "size_bytes": 1954,
+      "is_edge_function": false,
+      "imports": [
+        "https://deno.land/std@0.168.0/http/server.ts",
+        "https://esm.sh/@supabase/supabase-js@2",
+        "../_shared/cors.ts"
+      ],
+      "lines": 60
+    },
+    "supabase/functions/end-turn/index.ts": {
+      "path": "supabase/functions/end-turn/index.ts",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "edge-function",
+      "size_bytes": 2688,
+      "is_edge_function": false,
+      "imports": [
+        "https://deno.land/std@0.168.0/http/server.ts",
+        "https://esm.sh/@supabase/supabase-js@2",
+        "../_shared/cors.ts"
+      ],
+      "lines": 70
+    },
+    "supabase/functions/join-room/index.ts": {
+      "path": "supabase/functions/join-room/index.ts",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "edge-function",
+      "size_bytes": 2419,
+      "is_edge_function": false,
+      "imports": [
+        "https://deno.land/std@0.168.0/http/server.ts",
+        "https://esm.sh/@supabase/supabase-js@2",
+        "../_shared/cors.ts"
+      ],
+      "lines": 60
+    },
+    "supabase/functions/leave-room/index.ts": {
+      "path": "supabase/functions/leave-room/index.ts",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "edge-function",
+      "size_bytes": 2233,
+      "is_edge_function": false,
+      "imports": [
+        "https://deno.land/std@0.168.0/http/server.ts",
+        "https://esm.sh/@supabase/supabase-js@2",
+        "../_shared/cors.ts"
+      ],
+      "lines": 71
+    },
+    "supabase/functions/make-guess/index.ts": {
+      "path": "supabase/functions/make-guess/index.ts",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "edge-function",
+      "size_bytes": 5097,
+      "is_edge_function": false,
+      "imports": [
+        "https://deno.land/std@0.168.0/http/server.ts",
+        "https://esm.sh/@supabase/supabase-js@2",
+        "../_shared/cors.ts"
+      ],
+      "lines": 149
+    },
+    "supabase/functions/rematch/index.ts": {
+      "path": "supabase/functions/rematch/index.ts",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "edge-function",
+      "size_bytes": 2146,
+      "is_edge_function": false,
+      "imports": [
+        "https://deno.land/std@0.168.0/http/server.ts",
+        "https://esm.sh/@supabase/supabase-js@2",
+        "../_shared/cors.ts"
+      ],
+      "lines": 60
+    },
+    "supabase/functions/start-game/index.ts": {
+      "path": "supabase/functions/start-game/index.ts",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "edge-function",
+      "size_bytes": 3868,
+      "is_edge_function": false,
+      "imports": [
+        "https://deno.land/std@0.168.0/http/server.ts",
+        "https://esm.sh/@supabase/supabase-js@2",
+        "../_shared/cors.ts"
+      ],
+      "lines": 105
+    },
+    "supabase/functions/submit-clue/index.ts": {
+      "path": "supabase/functions/submit-clue/index.ts",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "edge-function",
+      "size_bytes": 2870,
+      "is_edge_function": false,
+      "imports": [
+        "https://deno.land/std@0.168.0/http/server.ts",
+        "https://esm.sh/@supabase/supabase-js@2",
+        "../_shared/cors.ts"
+      ],
+      "lines": 79
+    },
+    "supabase/migrations/00001_create_profiles.sql": {
+      "path": "supabase/migrations/00001_create_profiles.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 475,
+      "tables": [
+        "profiles"
+      ],
+      "indexes": [],
+      "policies": [],
+      "lines": 14
+    },
+    "supabase/migrations/00002_create_rooms.sql": {
+      "path": "supabase/migrations/00002_create_rooms.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 647,
+      "tables": [
+        "rooms"
+      ],
+      "indexes": [
+        "idx_rooms_code",
+        "idx_rooms_status"
+      ],
+      "policies": [],
+      "lines": 16
+    },
+    "supabase/migrations/00003_create_room_players.sql": {
+      "path": "supabase/migrations/00003_create_room_players.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 594,
+      "tables": [
+        "room_players"
+      ],
+      "indexes": [
+        "idx_room_players_room"
+      ],
+      "policies": [],
+      "lines": 15
+    },
+    "supabase/migrations/00004_create_games.sql": {
+      "path": "supabase/migrations/00004_create_games.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 671,
+      "tables": [
+        "games"
+      ],
+      "indexes": [
+        "idx_games_room"
+      ],
+      "policies": [],
+      "lines": 18
+    },
+    "supabase/migrations/00005_create_cards.sql": {
+      "path": "supabase/migrations/00005_create_cards.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 518,
+      "tables": [
+        "cards"
+      ],
+      "indexes": [
+        "idx_cards_game"
+      ],
+      "policies": [],
+      "lines": 15
+    },
+    "supabase/migrations/00006_create_clues.sql": {
+      "path": "supabase/migrations/00006_create_clues.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 547,
+      "tables": [
+        "clues"
+      ],
+      "indexes": [
+        "idx_clues_game"
+      ],
+      "policies": [],
+      "lines": 15
+    },
+    "supabase/migrations/00007_create_guesses.sql": {
+      "path": "supabase/migrations/00007_create_guesses.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 600,
+      "tables": [
+        "guesses"
+      ],
+      "indexes": [
+        "idx_guesses_game"
+      ],
+      "policies": [],
+      "lines": 14
+    },
+    "supabase/migrations/00008_create_messages.sql": {
+      "path": "supabase/migrations/00008_create_messages.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 465,
+      "tables": [
+        "messages"
+      ],
+      "indexes": [
+        "idx_messages_room"
+      ],
+      "policies": [],
+      "lines": 13
+    },
+    "supabase/migrations/00009_create_word_packs.sql": {
+      "path": "supabase/migrations/00009_create_word_packs.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 238,
+      "tables": [
+        "word_packs"
+      ],
+      "indexes": [],
+      "policies": [],
+      "lines": 9
+    },
+    "supabase/migrations/00010_create_words.sql": {
+      "path": "supabase/migrations/00010_create_words.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 333,
+      "tables": [
+        "words"
+      ],
+      "indexes": [
+        "idx_words_pack"
+      ],
+      "policies": [],
+      "lines": 11
+    },
+    "supabase/migrations/00011_enable_rls.sql": {
+      "path": "supabase/migrations/00011_enable_rls.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 676,
+      "tables": [],
+      "indexes": [],
+      "policies": [],
+      "lines": 14
+    },
+    "supabase/migrations/00012_create_rls_policies.sql": {
+      "path": "supabase/migrations/00012_create_rls_policies.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 3708,
+      "tables": [],
+      "indexes": [],
+      "policies": [
+        "Public",
+        "Users",
+        "Rooms",
+        "Authenticated",
+        "Hosts",
+        "Hosts",
+        "Players",
+        "Users",
+        "Users",
+        "Players",
+        "Players",
+        "Players",
+        "Players",
+        "Players",
+        "Players",
+        "Word",
+        "Words"
+      ],
+      "lines": 101
+    },
+    "supabase/migrations/00013_create_functions.sql": {
+      "path": "supabase/migrations/00013_create_functions.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "migration",
+      "size_bytes": 1073,
+      "tables": [],
+      "indexes": [],
+      "policies": [],
+      "lines": 43
+    },
+    "supabase/seeds/word_packs.sql": {
+      "path": "supabase/seeds/word_packs.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "sql",
+      "size_bytes": 493,
+      "tables": [],
+      "indexes": [],
+      "policies": [],
+      "lines": 9
+    },
+    "supabase/seeds/words.sql": {
+      "path": "supabase/seeds/words.sql",
+      "package": "supabase",
+      "agent": "gemini",
+      "category": "sql",
+      "size_bytes": 24097,
+      "tables": [],
+      "indexes": [],
+      "policies": [],
+      "lines": 107
+    },
+    "tsconfig.json": {
+      "path": "tsconfig.json",
+      "package": null,
+      "agent": "shared",
+      "category": "config",
+      "size_bytes": 523
+    },
+    "turbo.json": {
+      "path": "turbo.json",
+      "package": null,
+      "agent": "shared",
+      "category": "config",
+      "size_bytes": 454
+    },
+    "vitest.workspace.ts": {
+      "path": "vitest.workspace.ts",
+      "package": null,
+      "agent": "shared",
+      "category": "source",
+      "size_bytes": 127,
+      "imports": [
+        "vitest/config"
+      ],
+      "exports": [],
+      "lines": 4
+    }
+  },
+  "dependency_edges": [
+    {
+      "source": "apps/mobile/app/(auth)/_layout.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(auth)/login.tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(auth)/login.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(auth)/splash.tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(auth)/splash.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(auth)/username-setup.tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(auth)/username-setup.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(auth)/welcome.tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(auth)/welcome.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(tabs)/_layout.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(tabs)/home.tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(tabs)/home.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(tabs)/profile.tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(tabs)/profile.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(tabs)/settings.tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/(tabs)/settings.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/_layout.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/game/[gameId].tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/game/[gameId].tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/post-game/[gameId].tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/post-game/[gameId].tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/room/[roomId].tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/app/room/[roomId].tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/mobile/src/stores/index.ts",
+      "target": "./ui-store",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "apps/mobile/src/stores/index.ts",
+      "target": "./game-store",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "apps/mobile/src/stores/index.ts",
+      "target": "./auth-store",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "apps/mobile/src/stores/index.ts",
+      "target": "./room-store",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "apps/web/app/_layout.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/web/app/index.tsx",
+      "target": "@cipher-clash/ui",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "apps/web/app/index.tsx",
+      "target": "@cipher-clash/ui/tokens",
+      "resolved_package": "packages/ui",
+      "type": "package"
+    },
+    {
+      "source": "packages/game-engine/__tests__/board.test.ts",
+      "target": "../src/board",
+      "resolved_package": "packages/game-engine/src/board",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/clue.test.ts",
+      "target": "./helpers",
+      "resolved_package": "packages/game-engine/__tests__/helpers",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/clue.test.ts",
+      "target": "../src/clue",
+      "resolved_package": "packages/game-engine/src/clue",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/guess.test.ts",
+      "target": "./helpers",
+      "resolved_package": "packages/game-engine/__tests__/helpers",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/guess.test.ts",
+      "target": "../src/guess",
+      "resolved_package": "packages/game-engine/src/guess",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/helpers.ts",
+      "target": "../src/types",
+      "resolved_package": "packages/game-engine/src/types",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/helpers.ts",
+      "target": "@cipher-clash/types",
+      "resolved_package": "packages/types",
+      "type": "package"
+    },
+    {
+      "source": "packages/game-engine/__tests__/state.test.ts",
+      "target": "./helpers",
+      "resolved_package": "packages/game-engine/__tests__/helpers",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/state.test.ts",
+      "target": "../src/guess",
+      "resolved_package": "packages/game-engine/src/guess",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/state.test.ts",
+      "target": "../src/state",
+      "resolved_package": "packages/game-engine/src/state",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/state.test.ts",
+      "target": "../src/clue",
+      "resolved_package": "packages/game-engine/src/clue",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/turn.test.ts",
+      "target": "../src/turn",
+      "resolved_package": "packages/game-engine/src/turn",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/turn.test.ts",
+      "target": "./helpers",
+      "resolved_package": "packages/game-engine/__tests__/helpers",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/turn.test.ts",
+      "target": "../src/guess",
+      "resolved_package": "packages/game-engine/src/guess",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/win.test.ts",
+      "target": "./helpers",
+      "resolved_package": "packages/game-engine/__tests__/helpers",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/__tests__/win.test.ts",
+      "target": "../src/win",
+      "resolved_package": "packages/game-engine/src/win",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/board.ts",
+      "target": "./types",
+      "resolved_package": "packages/game-engine/src/types",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/clue.ts",
+      "target": "./types",
+      "resolved_package": "packages/game-engine/src/types",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/guess.ts",
+      "target": "./turn",
+      "resolved_package": "packages/game-engine/src/turn",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/guess.ts",
+      "target": "./win",
+      "resolved_package": "packages/game-engine/src/win",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/guess.ts",
+      "target": "./types",
+      "resolved_package": "packages/game-engine/src/types",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/index.ts",
+      "target": "./win",
+      "resolved_package": "packages/game-engine/src/win",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/index.ts",
+      "target": "./turn",
+      "resolved_package": "packages/game-engine/src/turn",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/index.ts",
+      "target": "./types",
+      "resolved_package": "packages/game-engine/src/types",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/index.ts",
+      "target": "./clue",
+      "resolved_package": "packages/game-engine/src/clue",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/index.ts",
+      "target": "./state",
+      "resolved_package": "packages/game-engine/src/state",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/index.ts",
+      "target": "./board",
+      "resolved_package": "packages/game-engine/src/board",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/index.ts",
+      "target": "./guess",
+      "resolved_package": "packages/game-engine/src/guess",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/state.ts",
+      "target": "./turn",
+      "resolved_package": "packages/game-engine/src/turn",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/state.ts",
+      "target": "./types",
+      "resolved_package": "packages/game-engine/src/types",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/state.ts",
+      "target": "./clue",
+      "resolved_package": "packages/game-engine/src/clue",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/state.ts",
+      "target": "./board",
+      "resolved_package": "packages/game-engine/src/board",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/state.ts",
+      "target": "./guess",
+      "resolved_package": "packages/game-engine/src/guess",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/turn.ts",
+      "target": "./types",
+      "resolved_package": "packages/game-engine/src/types",
+      "type": "relative"
+    },
+    {
+      "source": "packages/game-engine/src/win.ts",
+      "target": "./types",
+      "resolved_package": "packages/game-engine/src/types",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./mutations/rooms",
+      "resolved_package": "packages/supabase/src/mutations/rooms",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./client",
+      "resolved_package": "packages/supabase/src/client",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./realtime/game-channel",
+      "resolved_package": "packages/supabase/src/realtime/game-channel",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./realtime/room-channel",
+      "resolved_package": "packages/supabase/src/realtime/room-channel",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./realtime/presence",
+      "resolved_package": "packages/supabase/src/realtime/presence",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./queries/rooms",
+      "resolved_package": "packages/supabase/src/queries/rooms",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./queries/profiles",
+      "resolved_package": "packages/supabase/src/queries/profiles",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./queries/games",
+      "resolved_package": "packages/supabase/src/queries/games",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./mutations/profiles",
+      "resolved_package": "packages/supabase/src/mutations/profiles",
+      "type": "relative"
+    },
+    {
+      "source": "packages/supabase/src/index.ts",
+      "target": "./mutations/games",
+      "resolved_package": "packages/supabase/src/mutations/games",
+      "type": "relative"
+    },
+    {
+      "source": "packages/types/src/events.ts",
+      "target": "./room",
+      "resolved_package": "packages/types/src/room",
+      "type": "relative"
+    },
+    {
+      "source": "packages/types/src/events.ts",
+      "target": "./game",
+      "resolved_package": "packages/types/src/game",
+      "type": "relative"
+    },
+    {
+      "source": "packages/types/src/index.ts",
+      "target": "./room",
+      "resolved_package": "packages/types/src/room",
+      "type": "relative"
+    },
+    {
+      "source": "packages/types/src/index.ts",
+      "target": "./database",
+      "resolved_package": "packages/types/src/database",
+      "type": "relative"
+    },
+    {
+      "source": "packages/types/src/index.ts",
+      "target": "./events",
+      "resolved_package": "packages/types/src/events",
+      "type": "relative"
+    },
+    {
+      "source": "packages/types/src/index.ts",
+      "target": "./game",
+      "resolved_package": "packages/types/src/game",
+      "type": "relative"
+    },
+    {
+      "source": "packages/types/src/index.ts",
+      "target": "./user",
+      "resolved_package": "packages/types/src/user",
+      "type": "relative"
+    },
+    {
+      "source": "packages/types/src/room.ts",
+      "target": "./game",
+      "resolved_package": "packages/types/src/game",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Avatar.tsx",
+      "target": "../tokens/colors",
+      "resolved_package": "packages/ui/src/tokens/colors",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Avatar.tsx",
+      "target": "./Text",
+      "resolved_package": "packages/ui/src/components/Text",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Badge.tsx",
+      "target": "../tokens/spacing",
+      "resolved_package": "packages/ui/src/tokens/spacing",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Badge.tsx",
+      "target": "../tokens/colors",
+      "resolved_package": "packages/ui/src/tokens/colors",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Badge.tsx",
+      "target": "./Text",
+      "resolved_package": "packages/ui/src/components/Text",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Badge.tsx",
+      "target": "../tokens/radius",
+      "resolved_package": "packages/ui/src/tokens/radius",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Button.tsx",
+      "target": "../tokens/spacing",
+      "resolved_package": "packages/ui/src/tokens/spacing",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Button.tsx",
+      "target": "../tokens/colors",
+      "resolved_package": "packages/ui/src/tokens/colors",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Button.tsx",
+      "target": "../tokens/typography",
+      "resolved_package": "packages/ui/src/tokens/typography",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Button.tsx",
+      "target": "../tokens/radius",
+      "resolved_package": "packages/ui/src/tokens/radius",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Card.tsx",
+      "target": "../tokens/spacing",
+      "resolved_package": "packages/ui/src/tokens/spacing",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Card.tsx",
+      "target": "../tokens/colors",
+      "resolved_package": "packages/ui/src/tokens/colors",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Card.tsx",
+      "target": "./Text",
+      "resolved_package": "packages/ui/src/components/Text",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Card.tsx",
+      "target": "../tokens/radius",
+      "resolved_package": "packages/ui/src/tokens/radius",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Container.tsx",
+      "target": "../tokens/colors",
+      "resolved_package": "packages/ui/src/tokens/colors",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Container.tsx",
+      "target": "../tokens/spacing",
+      "resolved_package": "packages/ui/src/tokens/spacing",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Input.tsx",
+      "target": "../tokens/spacing",
+      "resolved_package": "packages/ui/src/tokens/spacing",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Input.tsx",
+      "target": "../tokens/colors",
+      "resolved_package": "packages/ui/src/tokens/colors",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Input.tsx",
+      "target": "../tokens/typography",
+      "resolved_package": "packages/ui/src/tokens/typography",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Input.tsx",
+      "target": "./Text",
+      "resolved_package": "packages/ui/src/components/Text",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Input.tsx",
+      "target": "../tokens/radius",
+      "resolved_package": "packages/ui/src/tokens/radius",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Modal.tsx",
+      "target": "../tokens/colors",
+      "resolved_package": "packages/ui/src/tokens/colors",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Modal.tsx",
+      "target": "../tokens/radius",
+      "resolved_package": "packages/ui/src/tokens/radius",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Modal.tsx",
+      "target": "../tokens/spacing",
+      "resolved_package": "packages/ui/src/tokens/spacing",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Text.tsx",
+      "target": "../tokens/typography",
+      "resolved_package": "packages/ui/src/tokens/typography",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/Text.tsx",
+      "target": "../tokens/colors",
+      "resolved_package": "packages/ui/src/tokens/colors",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/index.ts",
+      "target": "./Card",
+      "resolved_package": "packages/ui/src/components/Card",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/index.ts",
+      "target": "./Button",
+      "resolved_package": "packages/ui/src/components/Button",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/index.ts",
+      "target": "./Modal",
+      "resolved_package": "packages/ui/src/components/Modal",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/index.ts",
+      "target": "./Text",
+      "resolved_package": "packages/ui/src/components/Text",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/index.ts",
+      "target": "./Badge",
+      "resolved_package": "packages/ui/src/components/Badge",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/index.ts",
+      "target": "./Avatar",
+      "resolved_package": "packages/ui/src/components/Avatar",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/index.ts",
+      "target": "./Container",
+      "resolved_package": "packages/ui/src/components/Container",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/components/index.ts",
+      "target": "./Input",
+      "resolved_package": "packages/ui/src/components/Input",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/index.ts",
+      "target": "./components",
+      "resolved_package": "packages/ui/src/components",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/index.ts",
+      "target": "./tokens",
+      "resolved_package": "packages/ui/src/tokens",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/tokens/index.ts",
+      "target": "./colors",
+      "resolved_package": "packages/ui/src/tokens/colors",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/tokens/index.ts",
+      "target": "./radius",
+      "resolved_package": "packages/ui/src/tokens/radius",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/tokens/index.ts",
+      "target": "./animations",
+      "resolved_package": "packages/ui/src/tokens/animations",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/tokens/index.ts",
+      "target": "./spacing",
+      "resolved_package": "packages/ui/src/tokens/spacing",
+      "type": "relative"
+    },
+    {
+      "source": "packages/ui/src/tokens/index.ts",
+      "target": "./typography",
+      "resolved_package": "packages/ui/src/tokens/typography",
+      "type": "relative"
+    },
+    {
+      "source": "packages/utils/src/index.ts",
+      "target": "./formatting",
+      "resolved_package": "packages/utils/src/formatting",
+      "type": "relative"
+    },
+    {
+      "source": "packages/utils/src/index.ts",
+      "target": "./random",
+      "resolved_package": "packages/utils/src/random",
+      "type": "relative"
+    },
+    {
+      "source": "packages/utils/src/index.ts",
+      "target": "./validation",
+      "resolved_package": "packages/utils/src/validation",
+      "type": "relative"
+    },
+    {
+      "source": "packages/utils/src/index.ts",
+      "target": "./room-codes",
+      "resolved_package": "packages/utils/src/room-codes",
+      "type": "relative"
+    },
+    {
+      "source": "packages/utils/src/room-codes.ts",
+      "target": "./random",
+      "resolved_package": "packages/utils/src/random",
+      "type": "relative"
+    },
+    {
+      "source": "supabase/functions/create-room/index.ts",
+      "target": "../_shared/cors.ts",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "supabase/functions/end-turn/index.ts",
+      "target": "../_shared/cors.ts",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "supabase/functions/join-room/index.ts",
+      "target": "../_shared/cors.ts",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "supabase/functions/leave-room/index.ts",
+      "target": "../_shared/cors.ts",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "supabase/functions/make-guess/index.ts",
+      "target": "../_shared/cors.ts",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "supabase/functions/rematch/index.ts",
+      "target": "../_shared/cors.ts",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "supabase/functions/start-game/index.ts",
+      "target": "../_shared/cors.ts",
+      "resolved_package": null,
+      "type": "relative"
+    },
+    {
+      "source": "supabase/functions/submit-clue/index.ts",
+      "target": "../_shared/cors.ts",
+      "resolved_package": null,
+      "type": "relative"
+    }
+  ],
+  "package_dependencies": {
+    "apps/mobile": [
+      "packages/ui"
+    ],
+    "apps/web": [
+      "packages/ui"
+    ],
+    "packages/game-engine": [
+      "packages/types"
+    ]
+  }
+}

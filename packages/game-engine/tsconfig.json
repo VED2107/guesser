@@ -1,0 +1,9 @@
+{
+  "extends": "../config/tsconfig/library.json",
+  "compilerOptions": {
+    "outDir": "./dist",
+    "rootDir": ".",
+    "noEmit": true
+  },
+  "include": ["src/**/*", "__tests__/**/*", "vitest.config.ts"]
+}

@@ -17,6 +17,8 @@ INSERT INTO public.words (word_pack_id, word) VALUES
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'MAGNET'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'NEEDLE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'OVEN'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'PENCIL'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'QUARTZ'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'RADIO'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'SCISSORS'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'TELEPHONE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'UNIFORM'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'VIOLIN'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'WHISTLE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'X-RAY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'YO-YO'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'ZIPPER'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'BOX'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'COIN'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'DOOR'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'FAN'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'GLUE'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'HOOK'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'JAR'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'LADDER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'MASK'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11', 'NET'),
 
 -- Animals (Wildlife)
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'LION'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'TIGER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'ELEPHANT'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'GIRAFFE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'MONKEY'),
@@ -32,6 +34,8 @@ INSERT INTO public.words (word_pack_id, word) VALUES
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'PARROT'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'SWAN'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'EAGLE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'HAWK'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'FALCON'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'TIGER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'JAGUAR'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'HYENA'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'MOOSE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'OTTER'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'SEAL'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'WALRUS'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'PLATYPUS'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'HEDGEHOG'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'RACOON'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'MULE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'NEWT'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'ORCA'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'PIKE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'QUAGGA'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'RAT'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'STORK'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'TOAD'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'URCHIN'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a12', 'VIPER'),
 
 -- Food (Gourmet)
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'PIZZA'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'BURGER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'PASTA'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'SUSHI'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'STEAK'),
@@ -47,6 +51,8 @@ INSERT INTO public.words (word_pack_id, word) VALUES
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'SPICE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'SUGAR'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'LEMON'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'LIME'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'MELON'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'BERRY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'PEACH'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'PEAR'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'CHERRY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'MANGO'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'PINEAPPLE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'COCONUT'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'AVOCADO'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'OLIVE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'CORN'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'XIGUA'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'YAM'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'ZUCCHINI'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'ALMOND'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'BAGEL'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'CHUTNEY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'DUMPLING'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'ECLAIR'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'FUDGE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a13', 'GNOCCHI'),
 
 -- Technology (Cyber)
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'COMPUTER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'LAPTOP'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'PHONE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'TABLET'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'INTERNET'),
@@ -62,6 +68,8 @@ INSERT INTO public.words (word_pack_id, word) VALUES
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'SCREEN'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'BATTERY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'POWER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'ELECTRIC'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'RADIO'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'LASER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'FIBER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'WIFI'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'BLUETOOTH'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'SMART'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'HOME'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'DEVICE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'TECH'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'FUTURE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'MODERN'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'ROUTER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'MODEM'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'FIREWALL'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'PROXY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'WIFI'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'ETHERNET'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'FIBER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'BROADBAND'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'BANDWIDTH'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a14', 'LATENCY'),
 
 -- Geography (World Tour)
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'LONDON'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'PARIS'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'TOKYO'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'NEW YORK'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'SYDNEY'),
@@ -77,6 +85,8 @@ INSERT INTO public.words (word_pack_id, word) VALUES
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'ROAD'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'HIGHWAY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'BRIDGE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'TUNNEL'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'TOWER'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'STATUE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'PALACE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'CHURCH'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'TEMPLE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'MOSQUE'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'MARKET'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'SQUARE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'PLAZA'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'AVENUE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'BOULEVARD'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'ARCHIPELAGO'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'ATOLL'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'BAYOU'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'CANYON'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'DELTA'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'ESTUARY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'FJORD'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'GEYSER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'GLACIER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a15', 'ISTHMUS'),
 
 -- Science (Lab Bench)
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'ATOM'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'MOLECULE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'CELL'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'GENE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'DNA'),
@@ -91,4 +101,6 @@ INSERT INTO public.words (word_pack_id, word) VALUES
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'CHEMISTRY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'BIOLOGY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'GEOLOGY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'ECOLOGY'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'NATURE'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'ANIMAL'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'PLANT'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'FLOWER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'LEAF'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'ROOT'),
 ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'SEED'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'WATER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'AIR'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'FIRE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'EARTH'),
-('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'METAL'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'IRON'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'GOLD'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'SILVER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'COPPER');
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'METAL'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'IRON'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'GOLD'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'SILVER'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'COPPER'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'QUANTUM'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'QUARK'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'PHOTON'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'ELECTRON'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'NEUTRON'),
+('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'PROTON'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'ISOTOPE'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'RADIATION'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'FISSION'), ('a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a16', 'FUSION');

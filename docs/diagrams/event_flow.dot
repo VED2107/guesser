@@ -1,0 +1,12 @@
+digraph Event_Flow {
+	comment="Cipher Clash Event Flow"
+	client [label="Client (App)"]
+	edge_func [label="Edge Function"]
+	db [label="Database (PostgreSQL)"]
+	realtime [label="Supabase Realtime"]
+	subscribers [label="Other Clients"]
+	client -> edge_func [label="1. Player Action"]
+	edge_func -> db [label="2. Validate & Write"]
+	db -> realtime [label="3. DB Changes"]
+	realtime -> subscribers [label="4. Broadcast Event"]
+}
