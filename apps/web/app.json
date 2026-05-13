@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "Cipher Clash Web",
+    "slug": "cipher-clash-web",
+    "version": "0.1.0",
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "extends": "@cipher-clash/config/tsconfig/react-native.json",
+  "compilerOptions": {
+    "paths": {
+      "@cipher-clash/ui": ["../../packages/ui/src"],
+      "@cipher-clash/ui/*": ["../../packages/ui/src/*"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", ".expo/types/**/*.ts", "expo-env.d.ts"]
+}

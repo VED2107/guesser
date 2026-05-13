@@ -1,0 +1,37 @@
+// Cipher Clash ER Diagram
+digraph ER_Diagram {
+	rankdir=LR
+	profiles [label="profiles
+(id, username, avatar_url, rating, wins, losses, created_at)"]
+	rooms [label="rooms
+(id, room_code, host_id, status, is_private, max_players, created_at)"]
+	room_players [label="room_players
+(room_id, user_id, team, role, is_ready, joined_at)"]
+	games [label="games
+(id, room_id, status, current_turn, clue_word, clue_number, remaining_guesses, winner_team, started_at, ended_at)"]
+	cards [label="cards
+(id, game_id, word, card_type, revealed, position)"]
+	clues [label="clues
+(id, game_id, team, clue_word, clue_number, created_by, created_at)"]
+	guesses [label="guesses
+(id, game_id, card_id, player_id, result, created_at)"]
+	messages [label="messages
+(id, room_id, user_id, message, created_at)"]
+	word_packs [label="word_packs
+(id, name, category)"]
+	words [label="words
+(id, word_pack_id, word)"]
+	profiles -> rooms [label=hosts]
+	profiles -> room_players [label=joins]
+	profiles -> clues [label=creates]
+	profiles -> guesses [label=makes]
+	profiles -> messages [label=sends]
+	rooms -> room_players [label=contains]
+	rooms -> games [label=has]
+	rooms -> messages [label=has]
+	games -> cards [label=contains]
+	games -> clues [label=has]
+	games -> guesses [label=has]
+	cards -> guesses [label="target of"]
+	word_packs -> words [label=contains]
+}
